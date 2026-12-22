@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenUkulele</title>
+  <link rel="canonical" href="https://meleangel28.github.io/openukulele/">
+  <script>
+    // The app was called Ukulele Coach: keep what the old link carried (a shared video, a screen).
+    // Progress is kept by the browser per site, so it's already there in the new address.
+    const go = () => location.replace('/openukulele/' + location.search + location.hash);
+    const old = navigator.serviceWorker ? navigator.serviceWorker.getRegistrations()
+      .then(rs => Promise.all(rs.filter(r => new URL(r.scope).pathname.startsWith('/ukulele-coach')).map(r => r.unregister()))) : Promise.resolve();
+    Promise.race([old, new Promise(r => setTimeout(r, 1500))]).then(go, go);
+  </script>
+</head>
+<body style="font: 18px/1.5 system-ui, sans-serif; margin: 15vh auto; max-width: 26em; padding: 0 1em; text-align: center">
+  <p>Ukulele Coach is now <a href="/openukulele/">OpenUkulele</a>.</p>
+  <p lang="es">Ukulele Coach ahora se llama <a href="/openukulele/">OpenUkulele</a>.</p>
+</body>
+</html>
